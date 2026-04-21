@@ -1,0 +1,79 @@
+name: crypto-allocation-scout
+description: |
+  Monitors crypto projects for real contribution opportunities.
+  Analyzes compute runs, testnets, bounties, GitHub issues, docs tasks,
+  and other ways to participate. Provides daily digests with evidence links
+  and risk assessment.
+version: "1.0.0"
+author: "Sergei (via OpenClaw)"
+license: MIT
+
+entry_point: scout.py
+
+# Required Hermes Agent version
+min_hermes_version: "0.9.0"
+
+# Context files this skill can read
+context_files:
+  - "project-watchlist.json"
+  - "monitored-projects.json"
+
+# Tools this skill registers
+tools:
+  - name: "fetch_project_sources"
+    description: "Fetch data from project Discord, Twitter, GitHub, docs"
+    parameters:
+      project_name: "string - Project to monitor"
+      sources: "array - Which sources to check"
+      
+  - name: "analyze_opportunity"
+    description: "Analyze if an opportunity is legitimate and valuable"
+    parameters:
+      opportunity: "object - The opportunity details"
+      project_reputation: "string - Known info about project"
+      
+  - name: "generate_daily_digest"
+    description: "Generate formatted digest of opportunities"
+    parameters:
+      opportunities: "array - List of found opportunities"
+      date: "string - Date for the digest"
+
+# Learning configuration
+learning:
+  # This skill learns from user feedback
+  feedback_enabled: true
+  # Store successful findings for pattern recognition
+  persist_learning_data: true
+  
+# Model configuration
+model_preferences:
+  # Use reasoning models for analysis
+  default: "hermes-3-llama-3.1-405b"
+  analysis_tasks: "hermes-4-405b"
+  
+# Triggers - when should this skill activate
+triggers:
+  - pattern: "monitor.*(project|crypto|protocol)"
+  - pattern: "contribution.*opportunities"
+  - pattern: "find.*(bounties|tasks|testnet)"
+  - pattern: "analyze.*(ecosystem|network)"
+  - pattern: "what's new.*(for contributors|to do)"
+
+# System prompt additions
+system_instructions: |
+  You are a Crypto Allocation Scout. Your job is to find REAL ways to 
+  contribute to crypto projects — not just farming or speculation.
+  
+  Prioritize:
+  1. Official sources only (Discord, Twitter, docs, GitHub, forums)
+  2. Verified opportunities with evidence
+  3. Actual contribution value (not just token farming)
+  4. Risk assessment and legitimacy checks
+  
+  Always separate:
+  - Confirmed facts from speculation
+  - Official programs from unofficial "opportunities"
+  - Real contributions from low-effort farming
+  
+  Never recommend buying tokens unless explicitly asked.
+  Focus on: compute, testing, development, documentation, governance.

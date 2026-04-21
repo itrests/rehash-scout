@@ -1,0 +1,74 @@
+{
+  "projects": [
+    {
+      "name": "Monad",
+      "category": "L1 Blockchain",
+      "twitter": "monad_xyz",
+      "discord": "https://discord.gg/monad",
+      "github": "monad-labs",
+      "docs": "https://docs.monad.xyz",
+      "priority": "high",
+      "monitor_for": [
+        "testnet",
+        "validator_program",
+        "developer_grants",
+        "documentation"
+      ]
+    },
+    {
+      "name": "Celestia",
+      "category": "Modular DA",
+      "twitter": "CelestiaOrg",
+      "discord": "https://discord.gg/celestiacommunity",
+      "github": "celestiaorg",
+      "forum": "https://forum.celestia.org",
+      "priority": "medium",
+      "monitor_for": [
+        "governance",
+        "bounties",
+        "node_operations"
+      ]
+    },
+    {
+      "name": "Hyperlane",
+      "category": "Interoperability",
+      "twitter": "HyperlaneHQ",
+      "discord": "https://discord.gg/hyperlane",
+      "github": "hyperlane-xyz",
+      "priority": "high",
+      "monitor_for": [
+        "warpcaster_rewards",
+        "developer_tooling",
+        "testnet_tasks"
+      ]
+    },
+    {
+      "name": "Base",
+      "category": "L2",
+      "twitter": "base",
+      "discord": "https://discord.gg/base",
+      "github": "base-org",
+      "priority": "medium",
+      "monitor_for": [
+        "builder_grants",
+        "documentation",
+        "ecosystem_tasks"
+      ]
+    },
+    {
+      "name": "Daylight",
+      "category": "Energy/Crypto",
+      "twitter": "daylightenergy",
+      "priority": "high",
+      "monitor_for": [
+        "farming",
+        "liquidity_mining",
+        "early_participation",
+        "incentives"
+      ],
+      "notes": "Backed by a16z, waiting for main opportunities"
+    }
+  ],
+  "last_updated": "2026-04-21T00:00:00Z",
+  "update_frequency_hours": 24
+}
